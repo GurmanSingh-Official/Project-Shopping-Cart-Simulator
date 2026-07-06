@@ -28,12 +28,15 @@ print()
 if user_task == "exit":
     print("Goodbye User...")
     exit()
-elif user_task == "view products":
+elif user_task == "view products" or user_task == 1:
     print("These are the available products:")
     for i, j in products.items():
         print(f"{i}, Price = ₹{j}")
-elif user_task == "add products":
-    pass
+elif user_task == "add item" or user_task == 2:
+    product = input("Enter a Product - ")
+    if product in products:
+        print(products[product])
+        
 
 
 
