@@ -35,8 +35,13 @@ elif user_task == "view products" or user_task == 1:
 elif user_task == "add item" or user_task == 2:
     product = input("Enter a Product - ")
     if product in products:
-        print(products[product])
-        
+        print(f"{product} available.")
+        qty_inp = int(input("Enter Quantity - "))
+        conf = input("Confirm Add to Cart? ").lower()
+        if conf == "yes":
+            pass
+        elif conf == "no":
+            pass
 
 
 
