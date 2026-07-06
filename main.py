@@ -1,5 +1,3 @@
-# User Menu: 
-
 # Menu Display:
 def Display_menu():
     print("User Menu")
@@ -24,7 +22,6 @@ products = {
     "Jeans": 1800
 }
 
-
 user_task = input("").lower()
 print()
 
@@ -35,6 +32,8 @@ elif user_task == "view products":
     print("These are the available products:")
     for i, j in products.items():
         print(f"{i}, Price = ₹{j}")
+elif user_task == "add products":
+    pass
 
 
 
