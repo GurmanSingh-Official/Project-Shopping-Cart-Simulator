@@ -32,16 +32,31 @@ elif user_task == "view products" or user_task == 1:
     print("These are the available products:")
     for i, j in products.items():
         print(f"{i}, Price = ₹{j}")
-elif user_task == "add item" or user_task == 2:
-    product = input("Enter a Product - ")
-    if product in products:
-        print(f"{product} available.")
-        qty_inp = int(input("Enter Quantity - "))
-        conf = input("Confirm Add to Cart? ").lower()
-        if conf == "yes":
-            pass
-        elif conf == "no":
-            pass
+
+cart = {}
+
+def additem():
+    print("Type Exit to cancel.")
+    prod = input("Type Product - ")
+
+    if prod in products:
+        print(f"{prod} is available.")
+        qty = int(input("Enter Quantity - "))
+        print(f"Item added to cart!")
+        additem()
+    elif prod == "Exit":
+        price = products.get(prod)
+        cart.update({prod: price})
+        with open("cart.txt", "w+") as Cart_File:
+            Cart_File.write(str(cart))
+        print(f"Exiting..")
+        print("Exitted!")
+    else:
+        print(f"{prod} not available try something different.")
+        additem()
+
+additem()
+    
 
 
 
