@@ -25,38 +25,38 @@ products = {
 user_task = input("").lower()
 print()
 
+cart = {}
+
 if user_task == "exit":
     print("Goodbye User...")
     exit()
-elif user_task == "view products" or user_task == 1:
+elif user_task == "view products" or user_task == "1":
     print("These are the available products:")
     for i, j in products.items():
         print(f"{i}, Price = ₹{j}")
-
-cart = {}
-
-def additem():
-    print("Type Exit to cancel.")
-    prod = input("Type Product - ")
-
-    if prod in products:
-        print(f"{prod} is available.")
-        qty = int(input("Enter Quantity - "))
-        print(f"Item added to cart!")
-        additem()
-        price = products.get(prod)
-        cart = cart.update({prod: price})
-    elif prod == "Exit":
-        with open("cart.txt", "w+") as Cart_File:
-            Cart_File.write(str(cart))
-        print(f"Exiting..")
-        print("Exitted!")
-    else:
-        print(f"{prod} not available try something different.")
-        additem()
-
-additem()
-    
+elif user_task == "add item" or user_task == "2":
+    def additem():
+        print("Type Exit to cancel.")
+        prod = input("Type Product - ")
+        if prod in products:
+            print(f"{prod} is available.")
+            qty = int(input("Enter Quantity - "))
+            print(f"Item added to cart!")
+            price = products.get(prod)
+            cart.update({prod: price})
+            additem()
+        elif prod.lower() == "exit":
+            with open("cart.txt", "a+") as Cart_File:
+                for i, j in cart.items():
+                    j = str(j)
+                    Cart_File.write(str(i, ":", j))
+            print(f"Exiting..")
+            print("Exitted!")
+        else:
+            print(f"{prod} not available try something different.")
+            additem()
+    additem()
+        
 
 
 
