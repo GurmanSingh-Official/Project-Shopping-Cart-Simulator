@@ -44,9 +44,9 @@ def additem():
         qty = int(input("Enter Quantity - "))
         print(f"Item added to cart!")
         additem()
-    elif prod == "Exit":
         price = products.get(prod)
-        cart.update({prod: price})
+        cart = cart.update({prod: price})
+    elif prod == "Exit":
         with open("cart.txt", "w+") as Cart_File:
             Cart_File.write(str(cart))
         print(f"Exiting..")
