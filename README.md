@@ -5,6 +5,6 @@ Made Features till now:
 Display Menu
 User Task Input
 Ouput for Input for Exit, View Products, and base of add item to cart.
+Add Item to Cart
 
-
-Tomorrow gonna work for Cart Development.
+Proper Execution remaining
